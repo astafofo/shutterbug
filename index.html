@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8d5d5">
+  <meta name="description" content="A playful, private purikura photo booth. Make a four-frame sticker strip right in your browser.">
+  <title>Shutterbug — your little photo booth</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/studio.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Shutterbug home"><span class="brand-mark">✿</span> shutterbug</a>
+    <span class="top-note">YOUR PHOTO BOOTH · JUST FOR YOU</span>
+    <span class="privacy"><span aria-hidden="true">●</span> stays on this device</span>
+  </header>
+  <main>
+    <section class="intro">
+      <p class="eyebrow">A LITTLE PURIKURA MOMENT</p>
+      <h1>Make a memory.<br><span>Make it yours.</span></h1>
+      <p class="lede">Four silly snapshots, a handful of stickers, and one very cute strip.</p>
+    </section>
+
+    <section class="booth" aria-label="Photo booth">
+      <div class="booth-shell">
+        <div class="booth-header"><span>♡ STICKER SNAP ♡</span><span class="booth-led" aria-label="Booth ready"></span></div>
+        <div class="booth-screen">
+          <div class="viewfinder" id="viewfinder">
+            <video id="camera" autoplay playsinline muted aria-label="Live camera preview"></video>
+            <canvas id="capture-canvas" hidden></canvas>
+            <div class="camera-empty" id="camera-empty">
+              <span class="camera-icon" aria-hidden="true">◉</span>
+              <strong>Ready when you are!</strong>
+              <span>Allow camera access, or bring a photo from your device.</span>
+            </div>
+            <div class="countdown" id="countdown" aria-live="assertive" hidden></div>
+            <div class="flash-overlay" id="flash-overlay" aria-hidden="true"></div>
+            <span class="screen-label" id="screen-label">CAM 01 · LIVE</span>
+          </div>
+          <div class="screen-controls">
+            <button type="button" class="button button-pink" id="camera-start">◉ &nbsp;Start camera</button>
+            <label class="button button-cream upload-button">↑ &nbsp;Upload photo<input id="photo-upload" type="file" accept="image/*" hidden></label>
+          </div>
+        </div>
+        <div class="shutter-row">
+          <button type="button" class="shutter-button" id="shutter" aria-label="Take next photo" disabled><span></span></button>
+          <span class="shutter-hint" id="shutter-hint">CHOOSE A CAMERA OR UPLOAD</span>
+          <span class="shot-count" id="shot-count">0 / 4</span>
+        </div>
+        <div class="receipt-slot"><span>YOUR KEEPSAKE COMES OUT HERE</span></div>
+      </div>
+      <aside class="strip-card">
+        <div class="strip-heading"><div><p class="eyebrow">YOUR PREVIEW</p><h2>Sticker strip</h2></div><span class="tiny-heart">♥</span></div>
+        <div id="strip-preview" class="strip-preview" aria-label="Photo strip preview">
+          <div class="strip-empty"><span>✧</span><strong>Four frames<br>of fun</strong><small>They'll show up here</small></div>
+          <span id="caption-preview" class="preview-caption" hidden></span>
+        </div>
+        <div class="strip-bottom"><span>made with ♡</span><span id="preview-date"></span></div>
+      </aside>
+    </section>
+
+    <section class="studio" aria-labelledby="studio-title">
+      <div class="section-title"><div><p class="eyebrow">MAKE IT A KEEPSAKE</p><h2 id="studio-title">Your sticker studio</h2></div><p>Pick a frame, add your own little details.</p></div>
+      <div class="studio-grid">
+        <div class="studio-panel">
+          <h3><span>01</span> Frame layout</h3>
+          <div class="choice-row" role="group" aria-label="Strip layout">
+            <button class="choice active" type="button" data-layout="classic" aria-pressed="true"><span class="layout-icon classic-icon">▯</span>Classic</button>
+            <button class="choice" type="button" data-layout="grid" aria-pressed="false"><span class="layout-icon grid-icon">▦</span>Mini grid</button>
+            <button class="choice" type="button" data-layout="wide" aria-pressed="false"><span class="layout-icon wide-icon">▭</span>Postcard</button>
+          </div>
+          <h3 class="subhead"><span>02</span> Color mood</h3>
+          <div class="swatches" role="group" aria-label="Strip background color">
+            <button type="button" class="swatch active" data-color="#fff5e6" style="--swatch:#fff5e6" aria-label="Vanilla" aria-pressed="true"></button>
+            <button type="button" class="swatch" data-color="#ffd9e2" style="--swatch:#ffd9e2" aria-label="Bubblegum" aria-pressed="false"></button>
+            <button type="button" class="swatch" data-color="#f8e98e" style="--swatch:#f8e98e" aria-label="Butter" aria-pressed="false"></button>
+            <button type="button" class="swatch" data-color="#d8efd1" style="--swatch:#d8efd1" aria-label="Mint" aria-pressed="false"></button>
+            <button type="button" class="swatch" data-color="#dce8f8" style="--swatch:#dce8f8" aria-label="Sky" aria-pressed="false"></button>
+          </div>
+          <h3 class="subhead"><span>03</span> Photo finish</h3>
+          <div class="filter-row" role="group" aria-label="Photo filter">
+            <button type="button" class="filter active" data-filter="none" aria-pressed="true">Original</button>
+            <button type="button" class="filter" data-filter="soft" aria-pressed="false">Sugar</button>
+            <button type="button" class="filter" data-filter="cherry" aria-pressed="false">Cherry</button>
+            <button type="button" class="filter" data-filter="mono" aria-pressed="false">Memory</button>
+          </div>
+        </div>
+        <div class="studio-panel sticker-panel">
+          <h3><span>04</span> Peel &amp; place</h3>
+          <p class="panel-note">Drag a sticker onto your strip to make it yours.</p>
+          <div class="sticker-tray" aria-label="Draggable stickers">
+            <button type="button" class="sticker" draggable="true" data-sticker="♥" aria-label="Add heart sticker">♥</button>
+            <button type="button" class="sticker" draggable="true" data-sticker="★" aria-label="Add star sticker">★</button>
+            <button type="button" class="sticker" draggable="true" data-sticker="✿" aria-label="Add flower sticker">✿</button>
+            <button type="button" class="sticker" draggable="true" data-sticker="♡" aria-label="Add outline heart sticker">♡</button>
+            <button type="button" class="sticker" draggable="true" data-sticker="☁" aria-label="Add cloud sticker">☁</button>
+            <button type="button" class="sticker" draggable="true" data-sticker="✦" aria-label="Add sparkle sticker">✦</button>
+          </div>
+          <label class="caption-label" for="caption">A note in your handwriting</label>
+          <input id="caption" class="caption-input" type="text" maxlength="28" placeholder="best day ever ♡" autocomplete="off">
+          <div class="studio-actions">
+            <button type="button" class="button button-outline" id="retake">↺ &nbsp;Retake a frame</button>
+            <button type="button" class="button button-download" id="download" disabled>↓ &nbsp;Print my strip</button>
+          </div>
+          <p class="microcopy" id="studio-status" aria-live="polite">Your photos never leave this browser.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div class="peel-toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

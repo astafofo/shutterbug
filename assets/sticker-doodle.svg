@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 150">
+  <g fill="none" stroke="#ef7898" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M42 20c-18 17-28 35-27 53 1 17 10 26 24 24 15-2 22-18 14-29-7-9-20-4-18 7" stroke-width="5"/>
+    <path d="M103 27c7 12 14 24 22 36 8-12 15-24 22-36m-22 36v40" stroke-width="5"/>
+    <path d="M201 24c-7-13-26-12-29 2-3 15 16 31 30 43 14-13 33-29 30-43-3-14-22-15-31-2z" stroke-width="5"/>
+    <path d="M286 24l7 23 23 7-23 7-7 23-7-23-23-7 23-7z" stroke-width="4"/>
+  </g>
+  <g fill="#f6df82">
+    <circle cx="79" cy="31" r="4"/><circle cx="171" cy="93" r="5"/><circle cx="247" cy="112" r="4"/>
+  </g>
+  <g fill="#b64261" font-family="sans-serif" font-size="12" font-weight="700">
+    <text x="14" y="127">♡</text><text x="154" y="28">✦</text><text x="312" y="117">♡</text>
+  </g>
+</svg>
