@@ -2,7 +2,7 @@
 
 A browser-based purikura booth for making a four-frame sticker-photo strip. Camera permission is requested only after you press **Start camera**; choosing an image upload is always available as a fallback.
 
-**Planned live demo:** https://astafofo.github.io/shutterbug/
+**Live demo:** https://astafofo.github.io/shutterbug/
 
 ## Features
 
